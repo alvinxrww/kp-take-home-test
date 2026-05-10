@@ -1,0 +1,14 @@
+# trainning data
+data/
+
+# trainning result
+runs/
+
+# test result
+output/
+
+# raw images and videos dataset
+resources/
+
+# results and documentation (submitted separately)
+docs/

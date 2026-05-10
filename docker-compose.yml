@@ -1,0 +1,22 @@
+services:
+  ppe-pipeline:
+    build: .
+    container_name: ppe-pipeline
+    volumes:
+      - ./resources:/app/resources:ro      # raw data (read-only)
+      - ./data:/app/data                   # prepared datasets
+      - ./runs:/app/runs                   # training outputs
+      - ./output:/app/output               # inference results
+      - ./docs:/app/docs                   # documentation
+      - ./scripts:/app/scripts             # scripts
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    shm_size: '8gb'
